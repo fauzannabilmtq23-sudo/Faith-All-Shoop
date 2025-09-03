@@ -13,246 +13,312 @@
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 0;
-        background: #f4f4f4;
+        background: #f9f9f9;
       }
       header {
         background: #333;
         color: #fff;
-        padding: 15px 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      header h1 {
-        margin: 0;
-        font-size: 22px;
+        text-align: center;
+        padding: 20px 0;
       }
       nav ul {
         display: flex;
-        gap: 15px;
+        justify-content: center;
         list-style: none;
+        background: #444;
+        padding: 10px 0;
         margin: 0;
-        padding: 0;
+      }
+      nav ul li {
+        margin: 0 20px;
       }
       nav ul li a {
         color: #fff;
         text-decoration: none;
-        font-size: 16px;
-      }
-      nav ul li a:hover {
-        text-decoration: underline;
-      }
-      .cart-icon {
-        position: relative;
-        color: #fff;
-        font-size: 20px;
+        font-weight: bold;
       }
       .cart-count {
-        position: absolute;
-        top: -8px;
-        right: -10px;
         background: red;
-        color: #fff;
+        color: white;
         font-size: 12px;
-        padding: 2px 6px;
         border-radius: 50%;
+        padding: 2px 6px;
       }
-
-      main {
-        max-width: 900px;
-        margin: 30px auto;
-        padding: 20px;
+      section {
+        padding: 30px;
         background: #fff;
+        margin: 30px;
         border-radius: 10px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-      }
-      h2 {
-        text-align: center;
-        margin-bottom: 20px;
       }
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-bottom: 20px;
       }
       th,
       td {
-        padding: 12px;
-        border-bottom: 1px solid #ddd;
+        border: 1px solid #ddd;
+        padding: 10px;
         text-align: center;
       }
       th {
-        background-color: #f1f1f1;
+        background: #333;
+        color: #fff;
       }
-      img {
-        width: 60px;
-        border-radius: 5px;
-      }
-      .qty-btn {
+      button.qty-btn {
         padding: 5px 10px;
-        margin: 0 5px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .btn-minus {
+        background: #dc3545;
+        color: #fff;
+      }
+      .btn-plus {
         background: #28a745;
         color: #fff;
+      }
+      .btn-delete {
+        background: #6c757d;
+        color: #fff;
+        padding: 5px 10px;
         border: none;
-        border-radius: 3px;
+        border-radius: 5px;
         cursor: pointer;
       }
-      .qty-btn:hover {
-        background: #218838;
+      .btn-delete:hover {
+        background: #5a6268;
       }
-      .remove-btn {
+      .btn-clear {
         background: #dc3545;
-        padding: 6px 12px;
+        color: #fff;
+        padding: 10px 15px;
         border: none;
-        border-radius: 3px;
-        color: white;
+        border-radius: 5px;
         cursor: pointer;
+        margin-top: 15px;
+        float: right;
       }
-      .remove-btn:hover {
+      .btn-clear:hover {
         background: #c82333;
       }
-      .total-container {
-        text-align: right;
-        font-size: 18px;
-        margin-bottom: 15px;
-      }
-      .checkout-btn {
-        display: inline-block;
-        padding: 12px 20px;
-        background: #007bff;
-        color: white;
-        text-decoration: none;
+      .btn-checkout {
+        background: #28a745;
+        color: #fff;
+        padding: 10px 15px;
+        border: none;
         border-radius: 5px;
-        font-size: 16px;
+        cursor: pointer;
+        margin-top: 15px;
+        margin-right: 10px;
+        float: right;
       }
-      .checkout-btn:hover {
-        background: #0056b3;
+      .btn-checkout:hover {
+        background: #218838;
       }
-      .empty-message {
+      footer {
         text-align: center;
-        font-size: 18px;
-        color: #555;
+        background: #333;
+        color: #fff;
+        padding: 15px;
+        margin-top: 30px;
+      }
+      /* form checkout */
+      .checkout-form {
+        margin-top: 30px;
+      }
+      .checkout-form label {
+        display: block;
+        margin: 10px 0 5px;
+        font-weight: bold;
+      }
+      .checkout-form input,
+      .checkout-form textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
       }
     </style>
   </head>
   <body>
     <header>
       <h1>Faith All Shop</h1>
-      <nav>
-        <ul>
-          <li><a href="index.html">Beranda</a></li>
-          <li><a href="produk.html">Produk</a></li>
-          <li><a href="keranjang.html">Keranjang</a></li>
-          <li><a href="kontak.html">Kontak</a></li>
-        </ul>
-      </nav>
-      <a href="keranjang.html" class="cart-icon">
-        <i class="fas fa-shopping-cart"></i>
-        <span class="cart-count" id="cart-count">0</span>
-      </a>
+      <p>Keranjang Belanja Anda</p>
     </header>
+    <nav>
+      <ul>
+        <li><a href="produk.html">Produk</a></li>
+        <li>
+          <a href="keranjang.html"
+            >Keranjang <span class="cart-count" id="cart-count">0</span></a
+          >
+        </li>
+      </ul>
+    </nav>
 
-    <main>
+    <section>
       <h2>Keranjang Belanja</h2>
-      <div id="cart-container">
-        <p class="empty-message">Keranjang kosong.</p>
+      <table id="cart-table">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Ukuran</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h3 id="grand-total" style="text-align: right; margin-top: 20px"></h3>
+
+      <!-- Form Data Pembeli -->
+      <div class="checkout-form">
+        <h3>Data Pembeli</h3>
+        <label for="name">Nama Lengkap</label>
+        <input
+          type="text"
+          id="name"
+          placeholder="Masukkan nama Anda"
+          required
+        />
+
+        <label for="address">Alamat Lengkap</label>
+        <textarea
+          id="address"
+          rows="3"
+          placeholder="Masukkan alamat lengkap Anda"
+          required
+        ></textarea>
+
+        <label for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="Masukkan email Anda"
+          required
+        />
+
+        <label for="phone">No. WhatsApp</label>
+        <input
+          type="text"
+          id="phone"
+          placeholder="Masukkan nomor WhatsApp Anda"
+          required
+        />
       </div>
-      <div class="total-container" id="total-container"></div>
-      <a
-        href="checkout.html"
-        class="checkout-btn"
-        id="checkout-btn"
-        style="display: none"
-        >Checkout</a
-      >
-    </main>
+
+      <button class="btn-checkout" onclick="checkout()">💳 Checkout</button>
+      <button class="btn-clear" onclick="clearCart()">
+        🗑️ Kosongkan Keranjang
+      </button>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Faith All Shop. All rights reserved.</p>
+    </footer>
 
     <script>
-      let cart = JSON.parse(localStorage.getItem('cart')) || [];
-      const cartContainer = document.getElementById('cart-container');
-      const totalContainer = document.getElementById('total-container');
-      const checkoutBtn = document.getElementById('checkout-btn');
-      const cartCount = document.getElementById('cart-count');
-
-      function formatRupiah(angka) {
-          return 'Rp' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      }
-
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
       function updateCartCount() {
-          let totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-          cartCount.textContent = totalItems;
+        document.getElementById("cart-count").textContent = cart.reduce(
+          (sum, item) => sum + item.qty,
+          0
+        );
       }
-
       function renderCart() {
-          if (cart.length === 0) {
-              cartContainer.innerHTML = '<p class="empty-message">Keranjang kosong.</p>';
-              totalContainer.textContent = '';
-              checkoutBtn.style.display = 'none';
-              updateCartCount();
-              return;
-          }
-
-          let tableHTML = `
-              <table>
-                  <thead>
-                      <tr>
-                          <th>Gambar</th>
-                          <th>Produk</th>
-                          <th>Harga</th>
-                          <th>Jumlah</th>
-                          <th>Total</th>
-                          <th>Aksi</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-          `;
-
-          let grandTotal = 0;
-          cart.forEach((item, index) => {
-              const subtotal = item.price * item.qty;
-              grandTotal += subtotal;
-
-              tableHTML += `
-                  <tr>
-                      <td><img src="${item.image}" alt="${item.name}"></td>
-                      <td>${item.name}</td>
-                      <td>${formatRupiah(item.price)}</td>
-                      <td>
-                          <button class="qty-btn" onclick="updateQty(${index}, 'minus')">-</button>
-                          ${item.qty}
-                          <button class="qty-btn" onclick="updateQty(${index}, 'plus')">+</button>
-                      </td>
-                      <td>${formatRupiah(subtotal)}</td>
-                      <td><button class="remove-btn" onclick="removeItem(${index})">Hapus</button></td>
-                  </tr>
-              `;
-          });
-
-          tableHTML += </tbody></table>;
-          cartContainer.innerHTML = tableHTML;
-          totalContainer.textContent = 'Total: ' + formatRupiah(grandTotal);
-          checkoutBtn.style.display = 'inline-block';
-          updateCartCount();
+        let tbody = document.querySelector("#cart-table tbody");
+        tbody.innerHTML = "";
+        let grandTotal = 0;
+        cart.forEach((item, index) => {
+          let total = item.price * item.qty;
+          grandTotal += total;
+          tbody.innerHTML += `
+          <tr>
+            <td>${item.name}</td>
+            <td>${item.size}</td>
+            <td>Rp${item.price.toLocaleString()}</td>
+            <td>
+              <button class="qty-btn btn-minus" onclick="changeQty(${index},-1)">-</button>
+              ${item.qty}
+              <button class="qty-btn btn-plus" onclick="changeQty(${index},1)">+</button>
+            </td>
+            <td>Rp${total.toLocaleString()}</td>
+            <td><button class="btn-delete" onclick="removeItem(${index})"><i class="fas fa-trash"></i> Hapus</button></td>
+          </tr>
+        `;
+        });
+        document.getElementById("grand-total").textContent =
+          "Total Belanja: Rp" + grandTotal.toLocaleString();
       }
-
-      function updateQty(index, action) {
-          if (action === 'plus') {
-              cart[index].qty++;
-          } else if (action === 'minus') {
-              if (cart[index].qty > 1) {
-                  cart[index].qty--;
-              }
-          }
-          localStorage.setItem('cart', JSON.stringify(cart));
-          renderCart();
-      }
-
-      function removeItem(index) {
+      function changeQty(index, delta) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) {
           cart.splice(index, 1);
-          localStorage.setItem('cart', JSON.stringify(cart));
-          renderCart();
+        }
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        renderCart();
       }
+      function removeItem(index) {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        renderCart();
+      }
+      function clearCart() {
+        if (confirm("Apakah Anda yakin ingin mengosongkan keranjang?")) {
+          cart = [];
+          localStorage.setItem("cart", JSON.stringify(cart));
+          updateCartCount();
+          renderCart();
+        }
+      }
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Keranjang masih kosong!");
+          return;
+        }
+        let name = document.getElementById("name").value.trim();
+        let address = document.getElementById("address").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
 
+        if (!name || !address || !email || !phone) {
+          alert("Mohon lengkapi semua data pembeli sebelum checkout!");
+          return;
+        }
+
+        // Tampilkan ringkasan pesanan
+        let summary = `Pesanan Anda:\n`;
+        cart.forEach((item) => {
+          summary += `- ${item.name} (${item.size}) x${item.qty} = Rp${(
+            item.price * item.qty
+          ).toLocaleString()}\n`;
+        });
+        summary += `\nTotal Belanja: Rp${cart
+          .reduce((sum, i) => sum + i.price * i.qty, 0)
+          .toLocaleString()}`;
+        summary += `\n\nData Pembeli:\nNama: ${name}\nAlamat: ${address}\nEmail: ${email}\nNo. WA: ${phone}`;
+
+        alert(summary + "\n\nTerima kasih sudah belanja di Faith All Shop!");
+
+        // Kosongkan keranjang setelah checkout
+        cart = [];
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        renderCart();
+
+        // Kosongkan form
+        document.getElementById("name").value = "";
+        document.getElementById("address").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("phone").value = "";
+      }
+      updateCartCount();
       renderCart();
     </script>
   </body>

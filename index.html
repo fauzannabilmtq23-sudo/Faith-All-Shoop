@@ -9,302 +9,512 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
     <style>
+      :root {
+        --dark: #333;
+        --dark-2: #444;
+        --light: #fff;
+        --bg: #f9f9f9;
+        --success: #28a745;
+        --success-2: #218838;
+        --danger: #dc3545;
+        --primary: #007bff;
+        --warning: #ffc107;
+      }
       * {
-        margin: 0;
-        padding: 0;
         box-sizing: border-box;
-        font-family: "Arial", sans-serif;
       }
       body {
-        background: #f9f9f9;
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: var(--bg);
+        color: #111;
       }
       header {
-        background: #333;
-        color: #fff;
-        padding: 15px 20px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      header h1 {
-        font-size: 22px;
+        background: var(--dark);
+        color: var(--light);
+        text-align: center;
+        padding: 20px 10px;
       }
       nav ul {
         display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
         list-style: none;
-        gap: 20px;
+        background: var(--dark-2);
+        padding: 10px;
+        margin: 0;
       }
-      nav ul li a {
-        color: #fff;
+      nav a {
+        color: var(--light);
         text-decoration: none;
         font-weight: bold;
-        font-size: 16px;
-      }
-      nav ul li a:hover {
-        text-decoration: underline;
-      }
-      .cart-icon {
-        position: relative;
-        font-size: 22px;
-        color: #fff;
         cursor: pointer;
       }
-      .cart-count {
-        position: absolute;
-        top: -10px;
-        right: -10px;
-        background: red;
-        color: #fff;
+      nav a .cart-count {
+        background: var(--warning);
+        color: #111;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-left: 6px;
         font-size: 12px;
-        padding: 2px 6px;
-        border-radius: 50%;
       }
-      .page {
-        display: none;
-        padding: 30px;
+      section {
+        background: var(--light);
+        margin: 24px;
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
       }
-      .active {
-        display: block;
+      footer {
+        text-align: center;
+        background: var(--dark);
+        color: var(--light);
+        padding: 16px;
+        margin-top: 30px;
       }
-      .products-container {
+
+      /* Produk */
+      .product-list {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 20px;
-        max-width: 1000px;
-        margin: auto;
+        gap: 18px;
       }
       .product {
-        background: #fff;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        padding: 15px;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 14px;
         text-align: center;
-        transition: transform 0.2s ease-in-out;
-      }
-      .product:hover {
-        transform: translateY(-5px);
+        background: #fff;
       }
       .product img {
         width: 100%;
-        height: 200px;
-        object-fit: cover;
+        height: auto; /* otomatis proporsional */
+        max-height: 200px; /* batasi tinggi agar rapi */
+        object-fit: contain; /* tampilkan seluruh gambar tanpa terpotong */
         border-radius: 8px;
+        margin-bottom: 8px;
       }
       .product h3 {
-        margin: 10px 0;
+        margin: 10px 0 6px;
       }
-      .product p {
-        font-size: 16px;
-        color: #28a745;
+      .product .price {
         font-weight: bold;
       }
-      .product button {
-        background: #28a745;
+      .product button.add-btn {
+        background: var(--success);
         color: #fff;
         border: none;
-        padding: 10px 15px;
-        border-radius: 5px;
+        padding: 8px 12px;
+        border-radius: 6px;
         cursor: pointer;
-        margin-top: 10px;
+        width: 100%;
+        margin-top: 8px;
       }
-      .product button:hover {
-        background: #218838;
+      .product button.add-btn:hover {
+        background: var(--success-2);
       }
-      .cart-container {
-        max-width: 900px;
-        margin: auto;
-        background: #fff;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      .qty-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
       }
+      .qty-box button {
+        background: var(--dark);
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .qty-box input {
+        width: 56px;
+        text-align: center;
+        padding: 6px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+      }
+
+      /* Tabel Keranjang */
       table {
         width: 100%;
         border-collapse: collapse;
-        margin-bottom: 20px;
+        margin-top: 6px;
       }
       th,
       td {
+        border: 1px solid #eee;
         padding: 10px;
         text-align: center;
-        border-bottom: 1px solid #ddd;
       }
-      th {
+      .qty-actions {
+        display: inline-flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .btn {
+        border: none;
+        border-radius: 6px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-danger {
+        background: var(--danger);
+        color: #fff;
+      }
+      .btn-warning {
+        background: var(--warning);
+        color: #111;
+      }
+      .btn-ghost {
         background: #f1f1f1;
+        border: 1px solid #e5e5e5;
       }
-      .qty-btn {
-        background: #28a745;
-        color: #fff;
-        border: none;
-        padding: 5px 10px;
-        cursor: pointer;
-        margin: 0 5px;
-        border-radius: 3px;
-      }
-      .qty-btn:hover {
-        background: #218838;
-      }
-      .remove-btn {
-        background: #dc3545;
-        color: #fff;
-        border: none;
-        padding: 6px 12px;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .remove-btn:hover {
-        background: #c82333;
-      }
-      .total-container {
-        text-align: right;
-        font-size: 18px;
-        margin-bottom: 15px;
-      }
-      .checkout-btn {
-        display: inline-block;
-        background: #007bff;
-        color: #fff;
-        padding: 12px 20px;
-        text-decoration: none;
-        border-radius: 5px;
-      }
-      .checkout-btn:hover {
-        background: #0056b3;
-      }
-      footer {
-        background: #333;
-        color: #fff;
-        text-align: center;
-        padding: 15px;
-        margin-top: 40px;
-      }
-      /* Checkout Form */
+
+      /* Form checkout */
       .checkout-form {
-        max-width: 800px;
-        margin: auto;
-        background: #fff;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-top: 18px;
       }
-      .checkout-form h3 {
-        text-align: center;
-        margin-bottom: 20px;
+      .checkout-form label {
+        display: block;
+        font-weight: 600;
+        margin-top: 10px;
       }
-      form {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-      label {
-        font-weight: bold;
-      }
-      input,
-      textarea,
-      select {
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
+      .checkout-form input,
+      .checkout-form textarea {
         width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        margin-top: 6px;
       }
-      button {
-        background-color: #28a745;
-        color: white;
-        border: none;
-        padding: 12px;
-        font-size: 16px;
-        border-radius: 5px;
-        cursor: pointer;
-        margin-top: 15px;
-      }
-      button:hover {
-        background-color: #218838;
-      }
-      .success-message {
-        text-align: center;
-        color: green;
+      .total-row {
+        text-align: right;
+        margin-top: 14px;
         font-size: 18px;
-        font-weight: bold;
-        margin-top: 20px;
+      }
+      @media (max-width: 480px) {
+        section {
+          margin: 14px;
+          padding: 16px;
+        }
+        .product img {
+          max-height: 180px;
+        }
       }
     </style>
   </head>
   <body>
     <header>
       <h1>Faith All Shop</h1>
-      <nav>
-        <ul>
-          <li><a href="#" onclick="showPage('beranda')">Beranda</a></li>
-          <li><a href="#" onclick="showPage('produk')">Produk</a></li>
-          <li><a href="#" onclick="showPage('keranjang')">Keranjang</a></li>
-          <li><a href="#" onclick="showPage('kontak')">Kontak</a></li>
-        </ul>
-      </nav>
-      <div class="cart-icon" onclick="showPage('keranjang')">
-        <i class="fas fa-shopping-cart"></i>
-        <span class="cart-count" id="cart-count">0</span>
-      </div>
+      <p>Selamat datang di toko kami</p>
     </header>
 
-    <section id="beranda" class="page active">
-      <h2>Selamat datang di Faith All Shop</h2>
-      <p style="text-align: center">
-        Belanja mudah, cepat, dan aman di toko kami!
+    <nav>
+      <ul>
+        <li><a onclick="showSection('beranda')">Beranda</a></li>
+        <li><a onclick="showSection('produk')">Produk</a></li>
+        <li>
+          <a onclick="showSection('keranjang')">
+            Keranjang <span id="cart-count" class="cart-count">0</span>
+          </a>
+        </li>
+        <li><a onclick="showSection('kontak')">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- Beranda -->
+    <section id="beranda">
+      <h2>Faith All Shop</h2>
+      <p>
+        Faith All Shop adalah toko online yang menyediakan berbagai kebutuhan
+        fashion dengan harga terjangkau. Kami menyediakan berbagai model kemeja
+        dan kaos yang nyaman dipakai sehari-hari.
       </p>
     </section>
 
-    <section id="produk" class="page">
-      <h2 style="text-align: center">Produk Kami</h2>
-      <div class="products-container" id="products-list"></div>
-    </section>
-
-    <section id="keranjang" class="page">
-      <h2 style="text-align: center">Keranjang Belanja</h2>
-      <div class="cart-container" id="cart-container">
-        <p style="text-align: center">Keranjang kosong.</p>
-      </div>
-      <div class="total-container" id="total-container"></div>
-      <a
-        href="#"
-        class="checkout-btn"
-        id="checkout-btn"
-        style="display: none"
-        onclick="showPage('checkout')"
-        >Checkout</a
-      >
-    </section>
-
-    <section id="checkout" class="page">
-      <div class="checkout-form">
-        <h3>Checkout Pesanan</h3>
-        <div id="order-summary" class="order-summary"></div>
-        <div class="total" id="checkout-total"></div>
-        <form id="checkout-form">
-          <label>Nama Lengkap</label>
-          <input type="text" id="nama" required />
-          <label>Alamat Lengkap</label>
-          <textarea id="alamat" required></textarea>
-          <label>Metode Pembayaran</label>
-          <select id="metode" required>
-            <option value="">Pilih Metode</option>
-            <option value="Transfer Bank">Transfer Bank</option>
-            <option value="COD">COD (Bayar di Tempat)</option>
-            <option value="E-Wallet">E-Wallet</option>
+    <!-- Produk -->
+    <section id="produk" style="display: none">
+      <h2>Produk Kami</h2>
+      <div class="product-list">
+        <!-- 1 -->
+        <div class="product">
+          <img src="images/kemeja.putih.webp" alt="Kemeja Putih" />
+          <h3>Kemeja Putih</h3>
+          <p class="price">Rp150.000</p>
+          <p>Kemeja putih elegan dengan bahan katun premium.</p>
+          <select id="size1">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
           </select>
-          <button type="submit">Konfirmasi Pesanan</button>
-        </form>
-        <div class="success-message" id="success-message" style="display: none">
-          ✅ Pesanan berhasil dikonfirmasi! Terima kasih.
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty1',-1)">−</button>
+            <input type="number" id="qty1" value="1" min="1" />
+            <button onclick="changeQtyInput('qty1',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kemeja Putih',150000,document.getElementById('size1').value,document.getElementById('qty1').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 2 -->
+        <div class="product">
+          <img src="images/kemeja.hitam.jpg" alt="Kemeja Hitam" />
+          <h3>Kemeja Hitam</h3>
+          <p class="price">Rp155.000</p>
+          <p>Kemeja hitam polos dengan desain minimalis.</p>
+          <select id="size2">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty2',-1)">−</button>
+            <input type="number" id="qty2" value="1" min="1" />
+            <button onclick="changeQtyInput('qty2',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kemeja Hitam',155000,document.getElementById('size2').value,document.getElementById('qty2').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 3 -->
+        <div class="product">
+          <img src="images/kemeja_denim.png" alt="Kemeja Denim" />
+          <h3>Kemeja Denim</h3>
+          <p class="price">Rp175.000</p>
+          <p>Kemeja denim biru nuansa kasual.</p>
+          <select id="size3">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty3',-1)">−</button>
+            <input type="number" id="qty3" value="1" min="1" />
+            <button onclick="changeQtyInput('qty3',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kemeja Denim',175000,document.getElementById('size3').value,document.getElementById('qty3').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 4 -->
+        <div class="product">
+          <img src="images/kemeja.flanel.jpeg" alt="Kemeja Flanel" />
+          <h3>Kemeja Flanel</h3>
+          <p class="price">Rp160.000</p>
+          <p>Kemeja flanel motif kotak bahan hangat.</p>
+          <select id="size4">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty4',-1)">−</button>
+            <input type="number" id="qty4" value="1" min="1" />
+            <button onclick="changeQtyInput('qty4',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kemeja Flanel',160000,document.getElementById('size4').value,document.getElementById('qty4').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 5 -->
+        <div class="product">
+          <img src="images/kaos.putih.webp" alt="Kaos Putih" />
+          <h3>Kaos Putih</h3>
+          <p class="price">Rp90.000</p>
+          <p>Kaos putih polos katun lembut.</p>
+          <select id="size5">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty5',-1)">−</button>
+            <input type="number" id="qty5" value="1" min="1" />
+            <button onclick="changeQtyInput('qty5',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kaos Putih',90000,document.getElementById('size5').value,document.getElementById('qty5').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 6 -->
+        <div class="product">
+          <img src="images/kaos.hitam.webp" alt="Kaos Hitam" />
+          <h3>Kaos Hitam</h3>
+          <p class="price">Rp95.000</p>
+          <p>Kaos hitam simple untuk harian.</p>
+          <select id="size6">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty6',-1)">−</button>
+            <input type="number" id="qty6" value="1" min="1" />
+            <button onclick="changeQtyInput('qty6',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kaos Hitam',95000,document.getElementById('size6').value,document.getElementById('qty6').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 7 -->
+        <div class="product">
+          <img src="images/kaos.striped.webp" alt="Kaos Striped" />
+          <h3>Kaos Striped</h3>
+          <p class="price">Rp100.000</p>
+          <p>Kaos garis-garis bahan adem.</p>
+          <select id="size7">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty7',-1)">−</button>
+            <input type="number" id="qty7" value="1" min="1" />
+            <button onclick="changeQtyInput('qty7',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kaos Striped',100000,document.getElementById('size7').value,document.getElementById('qty7').value)"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+        <!-- 8 -->
+        <div class="product">
+          <img src="images/kaos.polo.png" alt="Kaos Polo" />
+          <h3>Kaos Polo</h3>
+          <p class="price">Rp120.000</p>
+          <p>Kaos polo berkerah, rapi namun santai.</p>
+          <select id="size8">
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+            <option>XL</option>
+            <option>XXL</option>
+          </select>
+          <div class="qty-box">
+            <button onclick="changeQtyInput('qty8',-1)">−</button>
+            <input type="number" id="qty8" value="1" min="1" />
+            <button onclick="changeQtyInput('qty8',1)">+</button>
+          </div>
+          <button
+            class="add-btn"
+            onclick="addToCart('Kaos Polo',120000,document.getElementById('size8').value,document.getElementById('qty8').value)"
+          >
+            Tambah ke Keranjang
+          </button>
         </div>
       </div>
     </section>
 
-    <section id="kontak" class="page">
-      <h2>Kontak Kami</h2>
+    <!-- Keranjang -->
+    <section id="keranjang" style="display: none">
+      <h2>Keranjang Belanja</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Ukuran</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Total</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="cart-body"></tbody>
+      </table>
+      <div id="grand-total" class="total-row"></div>
+
+      <div class="checkout-form">
+        <h3>Data Pembeli</h3>
+        <label for="buyer-name">Nama Lengkap</label>
+        <input
+          id="buyer-name"
+          type="text"
+          placeholder="Masukkan nama Anda"
+          required
+        />
+        <label for="buyer-address">Alamat Lengkap</label>
+        <textarea
+          id="buyer-address"
+          rows="3"
+          placeholder="Masukkan alamat lengkap"
+          required
+        ></textarea>
+        <label for="buyer-email">Email</label>
+        <input
+          id="buyer-email"
+          type="email"
+          placeholder="nama@email.com"
+          required
+        />
+        <label for="buyer-phone">No. WhatsApp</label>
+        <input
+          id="buyer-phone"
+          type="text"
+          placeholder="08xxxxxxxxxx"
+          required
+        />
+
+        <div style="margin-top: 10px">
+          <button class="btn btn-primary" onclick="checkout()">
+            💳 Checkout
+          </button>
+          <button class="btn btn-danger" onclick="clearCart()">
+            🗑️ Kosongkan Keranjang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="kontak" style="display: none">
+      <h2>Hubungi Kami</h2>
       <ul>
         <li>
           📞 WhatsApp:
-          <a href="https://wa.me/6285641850462" target="_blank">085641850462</a>
+          <a target="_blank" href="https://wa.me/6285641850462"
+            >0856-4185-0462</a
+          >
         </li>
         <li>
           ✉️ Email:
@@ -318,217 +528,133 @@
     </footer>
 
     <script>
-      const products = [
-        {
-          name: "Sepatu Sport",
-          price: 250000,
-          image:
-            "https://down-id.img.susercontent.com/file/id-11134207-7r98z-loqkd2ocdnbud3",
-        },
-        {
-          name: "Tas Wanita",
-          price: 180000,
-          image:
-            "https://down-id.img.susercontent.com/file/sg-11134201-7qvde-lgt4atnecuyz43",
-        },
-        {
-          name: "Jaket Denim",
-          price: 300000,
-          image:
-            "https://lzd-img-global.slatic.net/g/p/77e15dc45f6956952eae1061ea7468b2.jpg_720x720q80.jpg",
-        },
-        {
-          name: "Kaos Pria",
-          price: 120000,
-          image:
-            "https://images.tokopedia.net/img/cache/500-square/VqbcmM/2022/2/9/2d2a2e1b-9e0c-4d6e-8ced-d6479dcfb892.jpg",
-        },
-      ];
+      const CKEY = "cart";
+      const fmt = (n) => "Rp" + Number(n).toLocaleString("id-ID");
+      let cart = JSON.parse(localStorage.getItem(CKEY) || "[]");
 
-      let cart = JSON.parse(localStorage.getItem("cart")) || [];
-
-      function formatRupiah(angka) {
-        return "Rp" + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-      }
-
-      function showPage(id) {
+      function showSection(id) {
         document
-          .querySelectorAll(".page")
-          .forEach((page) => page.classList.remove("active"));
-        document.getElementById(id).classList.add("active");
+          .querySelectorAll("section")
+          .forEach((s) => (s.style.display = "none"));
+        document.getElementById(id).style.display = "block";
         if (id === "keranjang") renderCart();
-        if (id === "checkout") loadOrderSummary();
       }
 
-      function renderProducts() {
-        const productsList = document.getElementById("products-list");
-        productsList.innerHTML = "";
-        products.forEach((p, index) => {
-          productsList.innerHTML += `
-            <div class="product">
-                <img src="${p.image}" alt="${p.name}">
-                <h3>${p.name}</h3>
-                <p>${formatRupiah(p.price)}</p>
-                <button onclick="addToCart(${index})">Tambah ke Keranjang</button>
-            </div>
-        `;
-        });
+      function changeQtyInput(id, delta) {
+        const input = document.getElementById(id);
+        const next = Math.max(1, parseInt(input.value || "1", 10) + delta);
+        input.value = next;
       }
 
-      function addToCart(index) {
-        const product = products[index];
-        const existing = cart.find((item) => item.name === product.name);
-        if (existing) {
-          existing.qty++;
-        } else {
-          cart.push({ ...product, qty: 1 });
-        }
-        localStorage.setItem("cart", JSON.stringify(cart));
-        updateCartCount();
-        alert("Produk ditambahkan ke keranjang!");
+      function saveCart() {
+        localStorage.setItem(CKEY, JSON.stringify(cart));
       }
-
       function updateCartCount() {
-        document.getElementById("cart-count").textContent = cart.reduce(
-          (sum, item) => sum + item.qty,
-          0
-        );
+        const count = cart.reduce((sum, it) => sum + it.qty, 0);
+        document.getElementById("cart-count").textContent = count;
       }
 
-      function renderCart() {
-        const cartContainer = document.getElementById("cart-container");
-        const totalContainer = document.getElementById("total-container");
-        const checkoutBtn = document.getElementById("checkout-btn");
-
-        if (cart.length === 0) {
-          cartContainer.innerHTML =
-            "<p style='text-align:center;'>Keranjang kosong.</p>";
-          totalContainer.textContent = "";
-          checkoutBtn.style.display = "none";
-          return;
-        }
-
-        let tableHTML = `
-        <table>
-            <thead>
-                <tr>
-                    <th>Gambar</th>
-                    <th>Produk</th>
-                    <th>Harga</th>
-                    <th>Jumlah</th>
-                    <th>Total</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-    `;
-
-        let grandTotal = 0;
-        cart.forEach((item, index) => {
-          const subtotal = item.price * item.qty;
-          grandTotal += subtotal;
-
-          tableHTML += `
-            <tr>
-                <td><img src="${item.image}" width="60"></td>
-                <td>${item.name}</td>
-                <td>${formatRupiah(item.price)}</td>
-                <td>
-                    <button class="qty-btn" onclick="updateQty(${index}, 'minus')">-</button>
-                    ${item.qty}
-                    <button class="qty-btn" onclick="updateQty(${index}, 'plus')">+</button>
-                </td>
-                <td>${formatRupiah(subtotal)}</td>
-                <td><button class="remove-btn" onclick="removeItem(${index})">Hapus</button></td>
-            </tr>
-        `;
-        });
-
-        tableHTML += "</tbody></table>";
-        cartContainer.innerHTML = tableHTML;
-        totalContainer.textContent = "Total: " + formatRupiah(grandTotal);
-        checkoutBtn.style.display = "inline-block";
-      }
-
-      function updateQty(index, action) {
-        if (action === "plus") {
-          cart[index].qty++;
-        } else if (action === "minus" && cart[index].qty > 1) {
-          cart[index].qty--;
-        }
-        localStorage.setItem("cart", JSON.stringify(cart));
-        renderCart();
+      function addToCart(name, price, size, qtyStr) {
+        const qty = Math.max(1, parseInt(qtyStr || "1", 10));
+        const found = cart.find((it) => it.name === name && it.size === size);
+        if (found) found.qty += qty;
+        else cart.push({ name, price: Number(price), size, qty });
+        saveCart();
         updateCartCount();
+        alert(`${qty}x ${name} (${size}) ditambahkan ke keranjang!`);
+      }
+
+      function changeQtyCart(index, delta) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        saveCart();
+        updateCartCount();
+        renderCart();
       }
 
       function removeItem(index) {
         cart.splice(index, 1);
-        localStorage.setItem("cart", JSON.stringify(cart));
-        renderCart();
+        saveCart();
         updateCartCount();
+        renderCart();
       }
 
-      // Checkout Functions
-      function loadOrderSummary() {
-        const orderSummary = document.getElementById("order-summary");
-        const totalElement = document.getElementById("checkout-total");
-        orderSummary.innerHTML = "";
-        let total = 0;
+      function clearCart() {
+        if (!confirm("Yakin ingin mengosongkan keranjang?")) return;
+        cart = [];
+        saveCart();
+        updateCartCount();
+        renderCart();
+      }
+
+      function renderCart() {
+        const tbody = document.getElementById("cart-body");
+        tbody.innerHTML = "";
         if (cart.length === 0) {
-          orderSummary.innerHTML = "<p>Keranjang kosong.</p>";
-        } else {
-          cart.forEach((item) => {
-            total += item.price * item.qty;
-            const div = document.createElement("div");
-            div.classList.add("order-item");
-            div.style.display = "flex";
-            div.style.justifyContent = "space-between";
-            div.style.borderBottom = "1px solid #ddd";
-            div.style.padding = "8px 0";
-            div.innerHTML = `
-                <span>${item.name} x${item.qty}</span>
-                <span>${formatRupiah(item.price * item.qty)}</span>
-            `;
-            orderSummary.appendChild(div);
-          });
+          tbody.innerHTML = `<tr><td colspan="6">Keranjang masih kosong.</td></tr>`;
+          document.getElementById("grand-total").textContent = "";
+          return;
         }
-        totalElement.textContent = "Total: " + formatRupiah(total);
+        let grand = 0;
+        cart.forEach((it, i) => {
+          const total = it.price * it.qty;
+          grand += total;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${it.name}</td>
+            <td>${it.size}</td>
+            <td>${fmt(it.price)}</td>
+            <td>
+              <div class="qty-actions">
+                <button class="btn btn-ghost" onclick="changeQtyCart(${i},-1)">−</button>
+                <strong>${it.qty}</strong>
+                <button class="btn btn-ghost" onclick="changeQtyCart(${i},1)">+</button>
+              </div>
+            </td>
+            <td>${fmt(total)}</td>
+            <td><button class="btn btn-danger" onclick="removeItem(${i})"><i class="fa fa-trash"></i> Hapus</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+        document.getElementById("grand-total").textContent =
+          "Total Belanja: " + fmt(grand);
       }
 
-      document
-        .getElementById("checkout-form")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-
-          const nama = document.getElementById("nama").value;
-          const alamat = document.getElementById("alamat").value;
-          const metode = document.getElementById("metode").value;
-
-          if (!nama || !alamat || !metode) {
-            alert("Harap lengkapi semua data!");
-            return;
-          }
-
-          const pesanan = {
-            nama,
-            alamat,
-            metode,
-            items: cart,
-            tanggal: new Date().toLocaleString(),
-          };
-
-          let orders = JSON.parse(localStorage.getItem("orders")) || [];
-          orders.push(pesanan);
-          localStorage.setItem("orders", JSON.stringify(orders));
-
-          localStorage.removeItem("cart"); // kosongkan keranjang
-          document.getElementById("success-message").style.display = "block";
-          document.getElementById("checkout-form").style.display = "none";
-          updateCartCount();
+      function checkout() {
+        if (cart.length === 0) {
+          alert("Keranjang masih kosong.");
+          return;
+        }
+        const name = document.getElementById("buyer-name").value.trim();
+        const addr = document.getElementById("buyer-address").value.trim();
+        const email = document.getElementById("buyer-email").value.trim();
+        const phone = document.getElementById("buyer-phone").value.trim();
+        if (!name || !addr || !email || !phone) {
+          alert("Mohon lengkapi data pembeli.");
+          return;
+        }
+        let summary = "Pesanan Anda:\n";
+        let grand = 0;
+        cart.forEach((it) => {
+          const t = it.price * it.qty;
+          grand += t;
+          summary += `- ${it.name} (${it.size}) x${it.qty} = ${fmt(t)}\n`;
         });
+        summary += `\nTotal Belanja: ${fmt(grand)}\n\n`;
+        summary += `Data Pembeli:\nNama: ${name}\nAlamat: ${addr}\nEmail: ${email}\nNo. WA: ${phone}`;
+        alert(summary + "\n\nTerima kasih sudah belanja di Faith All Shop!");
+        cart = [];
+        saveCart();
+        updateCartCount();
+        renderCart();
+        document.getElementById("buyer-name").value = "";
+        document.getElementById("buyer-address").value = "";
+        document.getElementById("buyer-email").value = "";
+        document.getElementById("buyer-phone").value = "";
+      }
 
-      renderProducts();
       updateCartCount();
+      showSection("beranda");
     </script>
   </body>
 </html>

@@ -13,18 +13,19 @@
         font-family: Arial, sans-serif;
         margin: 0;
         padding: 0;
+        background: #f9f9f9;
       }
       header {
-        background-color: #333;
-        color: white;
-        padding: 20px 0;
+        background: #333;
+        color: #fff;
         text-align: center;
+        padding: 20px 0;
       }
       nav ul {
         display: flex;
         justify-content: center;
-        list-style-type: none;
-        background-color: #444;
+        list-style: none;
+        background: #444;
         padding: 10px 0;
         margin: 0;
       }
@@ -32,7 +33,7 @@
         margin: 0 20px;
       }
       nav ul li a {
-        color: white;
+        color: #fff;
         text-decoration: none;
         font-weight: bold;
       }
@@ -40,10 +41,9 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        position: relative;
         color: white;
         text-decoration: none;
-        font-weight: bold;
-        position: relative;
       }
       .cart-count {
         background: red;
@@ -60,17 +60,15 @@
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 30px;
-        background-color: #f9f9f9;
       }
       .product {
-        background-color: white;
+        background: #fff;
         border: 1px solid #ddd;
         border-radius: 10px;
         padding: 15px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        height: 400px;
         box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         text-align: center;
       }
@@ -84,29 +82,59 @@
         margin: 10px 0 5px;
         font-size: 18px;
       }
-      .product p {
-        color: #333;
+      .product p.price {
         font-weight: bold;
+        color: #333;
         margin: 5px 0;
       }
-      .product button {
-        background-color: #28a745;
-        color: white;
+      .desc {
+        font-size: 14px;
+        color: #555;
+        margin: 8px 0;
+      }
+      select {
+        padding: 5px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .qty-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .qty-box button {
+        background: #444;
+        color: #fff;
         border: none;
-        padding: 10px 15px;
-        margin-top: auto;
+        padding: 5px 10px;
         border-radius: 5px;
         cursor: pointer;
-        width: 100%;
       }
-      .product button:hover {
-        background-color: #218838;
+      .qty-box input {
+        width: 40px;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        padding: 5px;
+      }
+      .product button.add-btn {
+        background: #28a745;
+        color: #fff;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .product button.add-btn:hover {
+        background: #218838;
       }
       footer {
         text-align: center;
-        background-color: #333;
-        color: white;
-        padding: 15px 0;
+        background: #333;
+        color: #fff;
+        padding: 15px;
         margin-top: 30px;
       }
     </style>
@@ -118,7 +146,6 @@
     </header>
     <nav>
       <ul>
-        <li><a href="index.html">Beranda</a></li>
         <li><a href="produk.html">Produk</a></li>
         <li>
           <a href="keranjang.html" class="cart-link">
@@ -127,46 +154,283 @@
             <span class="cart-count" id="cart-count">0</span>
           </a>
         </li>
-        <li><a href="kontak.html">Kontak</a></li>
+        <li><a href="#">Kontak</a></li>
       </ul>
     </nav>
+
+    <!-- Produk -->
     <main>
       <div class="product">
-        <img src="images/kemeja.jpeg" alt="Kemeja Putih Pria" />
-        <h3>Kemeja Putih Pria</h3>
-        <p>Rp150.000</p>
-        <button onclick="addToCart('Kemeja Putih Pria', 150000)">
+        <img
+          src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500"
+          alt="Kemeja Putih"
+        />
+        <h3>Kemeja Putih</h3>
+        <p class="price">Rp150.000</p>
+        <p class="desc">
+          Kemeja putih elegan dengan bahan katun premium, cocok untuk acara
+          formal maupun santai.
+        </p>
+        <select id="size1">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty1',-1)">-</button
+          ><input type="number" id="qty1" value="1" min="1" /><button
+            onclick="changeQty('qty1',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kemeja Putih',150000,document.getElementById('size1').value,document.getElementById('qty1').value)"
+        >
           Tambah ke Keranjang
         </button>
       </div>
+
       <div class="product">
-        <img src="images/jam_tangan_keren.jpeg" alt="Jam Tangan Elegan" />
-        <h3>Jam Tangan Elegan</h3>
-        <p>Rp320.000</p>
-        <button onclick="addToCart('Jam Tangan Elegan', 320000)">
+        <img
+          src="https://images.unsplash.com/photo-1602810318383-e91020f86c70?w=500"
+          alt="Kemeja Hitam"
+        />
+        <h3>Kemeja Hitam</h3>
+        <p class="price">Rp155.000</p>
+        <p class="desc">
+          Kemeja hitam polos dengan desain minimalis, cocok untuk kerja atau
+          casual.
+        </p>
+        <select id="size2">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty2',-1)">-</button
+          ><input type="number" id="qty2" value="1" min="1" /><button
+            onclick="changeQty('qty2',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kemeja Hitam',155000,document.getElementById('size2').value,document.getElementById('qty2').value)"
+        >
           Tambah ke Keranjang
         </button>
       </div>
+
       <div class="product">
-        <img src="images/sepatu.webp" alt="Sneakers Keren" />
-        <h3>Sneakers Keren</h3>
-        <p>Rp450.000</p>
-        <button onclick="addToCart('Sneakers Keren', 450000)">
+        <img
+          src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+          alt="Kemeja Denim"
+        />
+        <h3>Kemeja Denim</h3>
+        <p class="price">Rp175.000</p>
+        <p class="desc">
+          Kemeja denim biru dengan nuansa kasual, nyaman dipakai sehari-hari.
+        </p>
+        <select id="size3">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty3',-1)">-</button
+          ><input type="number" id="qty3" value="1" min="1" /><button
+            onclick="changeQty('qty3',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kemeja Denim',175000,document.getElementById('size3').value,document.getElementById('qty3').value)"
+        >
           Tambah ke Keranjang
         </button>
       </div>
+
       <div class="product">
-        <img src="images/tas_wanita.jpeg" alt="Tas Ransel Wanita" />
-        <h3>Tas Ransel Wanita</h3>
-        <p>Rp280.000</p>
-        <button onclick="addToCart('Tas Ransel Wanita', 280000)">
+        <img
+          src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500"
+          alt="Kemeja Flanel"
+        />
+        <h3>Kemeja Flanel</h3>
+        <p class="price">Rp160.000</p>
+        <p class="desc">
+          Kemeja flanel motif kotak dengan bahan hangat, cocok untuk suasana
+          santai.
+        </p>
+        <select id="size4">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty4',-1)">-</button
+          ><input type="number" id="qty4" value="1" min="1" /><button
+            onclick="changeQty('qty4',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kemeja Flanel',160000,document.getElementById('size4').value,document.getElementById('qty4').value)"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+
+      <div class="product">
+        <img
+          src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=500"
+          alt="Kaos Putih"
+        />
+        <h3>Kaos Putih</h3>
+        <p class="price">Rp90.000</p>
+        <p class="desc">
+          Kaos putih polos berbahan katun lembut, cocok dipadukan dengan
+          berbagai gaya.
+        </p>
+        <select id="size5">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty5',-1)">-</button
+          ><input type="number" id="qty5" value="1" min="1" /><button
+            onclick="changeQty('qty5',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kaos Putih',90000,document.getElementById('size5').value,document.getElementById('qty5').value)"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+
+      <div class="product">
+        <img
+          src="https://images.unsplash.com/photo-1602810312363-c64d102181be?w=500"
+          alt="Kaos Hitam"
+        />
+        <h3>Kaos Hitam</h3>
+        <p class="price">Rp95.000</p>
+        <p class="desc">
+          Kaos hitam polos simple, pas untuk dipakai sehari-hari.
+        </p>
+        <select id="size6">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty6',-1)">-</button
+          ><input type="number" id="qty6" value="1" min="1" /><button
+            onclick="changeQty('qty6',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kaos Hitam',95000,document.getElementById('size6').value,document.getElementById('qty6').value)"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+
+      <div class="product">
+        <img
+          src="https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=500"
+          alt="Kaos Striped"
+        />
+        <h3>Kaos Striped</h3>
+        <p class="price">Rp100.000</p>
+        <p class="desc">
+          Kaos garis-garis modern dengan bahan ringan dan adem.
+        </p>
+        <select id="size7">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty7',-1)">-</button
+          ><input type="number" id="qty7" value="1" min="1" /><button
+            onclick="changeQty('qty7',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kaos Striped',100000,document.getElementById('size7').value,document.getElementById('qty7').value)"
+        >
+          Tambah ke Keranjang
+        </button>
+      </div>
+
+      <div class="product">
+        <img
+          src="https://images.unsplash.com/photo-1520975918318-7b0c4c7d79f9?w=500"
+          alt="Kaos Polo"
+        />
+        <h3>Kaos Polo</h3>
+        <p class="price">Rp120.000</p>
+        <p class="desc">Kaos polo berkerah, tampil rapi namun tetap santai.</p>
+        <select id="size8">
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+          <option>XXL</option>
+        </select>
+        <div class="qty-box">
+          <button onclick="changeQty('qty8',-1)">-</button
+          ><input type="number" id="qty8" value="1" min="1" /><button
+            onclick="changeQty('qty8',1)"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="add-btn"
+          onclick="addToCart('Kaos Polo',120000,document.getElementById('size8').value,document.getElementById('qty8').value)"
+        >
           Tambah ke Keranjang
         </button>
       </div>
     </main>
+
     <footer>
       <p>&copy; 2025 Faith All Shop. All rights reserved.</p>
     </footer>
+
     <script>
       let cart = JSON.parse(localStorage.getItem("cart")) || [];
       function updateCartCount() {
@@ -175,16 +439,25 @@
           0
         );
       }
-      function addToCart(name, price) {
-        let product = cart.find((item) => item.name === name);
+      function changeQty(id, delta) {
+        let input = document.getElementById(id);
+        let newVal = parseInt(input.value) + delta;
+        if (newVal < 1) newVal = 1;
+        input.value = newVal;
+      }
+      function addToCart(name, price, size, qty) {
+        qty = parseInt(qty);
+        let product = cart.find(
+          (item) => item.name === name && item.size === size
+        );
         if (product) {
-          product.qty += 1;
+          product.qty += qty;
         } else {
-          cart.push({ name: name, price: price, qty: 1 });
+          cart.push({ name: name, price: price, size: size, qty: qty });
         }
         localStorage.setItem("cart", JSON.stringify(cart));
         updateCartCount();
-        alert(name + " ditambahkan ke keranjang!");
+        alert(qty + "x " + name + " (" + size + ") ditambahkan ke keranjang!");
       }
       updateCartCount();
     </script>
